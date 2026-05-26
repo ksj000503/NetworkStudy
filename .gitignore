@@ -1,0 +1,21 @@
+# Visual Studio
+.vs/
+*.sln
+.vsconfig
+
+# Unreal Engine 자동 생성
+Binaries/
+Build/
+DerivedDataCache/
+Intermediate/
+Saved/
+
+# 빌드 산출물
+FinalBuild/
+UpgradeLog.htm
+
+# 백업
+Backup/
+
+# 플러그인
+Plugins/
