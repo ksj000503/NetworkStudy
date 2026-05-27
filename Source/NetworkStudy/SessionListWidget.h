@@ -44,7 +44,7 @@ protected:
 
 protected:
 	UPROPERTY(BlueprintReadWrite, EditAnywhere)
-	TSubclassOf<USessionItemWidget> SessionItem;
+	TSubclassOf<USessionItemWidget> SessionItemClass;
 
 	UPROPERTY(BlueprintReadWrite, EditAnywhere)
 	TArray<TObjectPtr<USessionItemWidget>> Sessions;

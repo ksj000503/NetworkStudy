@@ -19,10 +19,56 @@ bool USessionListWidget::Initialize()
 
 void USessionListWidget::SetInfo()
 {
+	// Child UI 만들어진거 비우기
+	Sessions.Empty();
 
+	// Child UI 미리 틀만 10개 만들어두기
+	for (int i = 0; i < 10; i++)
+	{
+		// 생성할 UI 클래스 래퍼런스가 없으면 넘기기
+		if (SessionItemClass == nullptr)
+			continue;
+
+		//Chile UI 생성
+		USessionItemWidget* ChildWidget = CreateWidget<USessionItemWidget>(GetWorld(), SessionItemClass);
+
+		// 제대로 생성됐는지 검증
+		if (ChildWidget == nullptr)
+			continue;
+
+		// WrapBox(UI)에 차일드로 붙이기
+		SessionList->AddChildToWrapBox(ChildWidget);
+
+		// 데이터로(인스턴스)써 만들어진 차일드 들고 있기
+		Sessions.Add(ChildWidget);
+	}
+
+	// UI 갱신
+	RefreshUI();
 }
 
 void USessionListWidget::RefreshUI()
 {
+	// 세선(방)이 몇개 있는지 확인
+	const int32 SessionLength = SessionInfos.Num();
 
+	for (int32 i = 0; i < Sessions.Num(); i++)
+	{
+		const int32 index = i;
+
+		// 차일드 UI 켜주기
+		if (index < SessionLength)
+		{
+			Sessions[index]->SetVisibility(ESlateVisibility::Visible);
+			FBlueprintSessionResult Result = SessionInfos[index];
+			
+			// 세션 정보 넘겨줘서 차일드 위젯에 데이터 채우기
+			Sessions[index]->SetInfo(Result);
+		}
+		// 차일드 UI 꺼주기
+		else
+		{
+			Sessions[index]->SetVisibility(ESlateVisibility::Collapsed);
+		}
+	}
 }
